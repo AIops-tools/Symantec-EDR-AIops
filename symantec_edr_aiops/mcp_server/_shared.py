@@ -7,11 +7,10 @@ import logging
 from collections.abc import Callable
 from typing import Any
 
-from mcp.server import MCPServer
-
 from symantec_edr_aiops import __version__
 from symantec_edr_aiops.connection import EdrError
 from symantec_edr_aiops.governance import sanitize
+from symantec_edr_aiops.mcp_server._protocol import OutcomeMCPServer
 
 logger = logging.getLogger(__name__)
 _ERROR_MAX = 800
@@ -35,7 +34,7 @@ def tool_errors() -> Callable:
     return decorator
 
 
-mcp = MCPServer(
+mcp = OutcomeMCPServer(
     "symantec-edr-aiops",
     version=__version__,
     instructions=(
